@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع الديب - حساب تقدير حقوق</title>
+    <style>
+        :root {
+            --primary-color: #1a1a2e; /* كحلي غامق */
+            --accent-color: #c0a080;  /* ذهبي هادئ */
+            --text-light: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(192, 160, 128, 0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            font-size: 2rem;
+        }
+
+        p.subtitle {
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d4b496;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .grade-box {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>موقع الديب</h1>
+    <p class="subtitle">كلية الحقوق - حاسبة التقدير (من 20)</p>
+
+    <div class="input-group">
+        <label>المادة الأولى</label>
+        <input type="number" id="m1" min="0" max="20" placeholder="0">
+    </div>
+    <div class="input-group">
+        <label>المادة الثانية</label>
+        <input type="number" id="m2" min="0" max="20" placeholder="0">
+    </div>
+    <div class="input-group">
+        <label>المادة الثالثة</label>
+        <input type="number" id="m3" min="0" max="20" placeholder="0">
+    </div>
+    <div class="input-group">
+        <label>المادة الرابعة</label>
+        <input type="number" id="m4" min="0" max="20" placeholder="0">
+    </div>
+
+    <button onclick="calculate()">احسب التقدير</button>
+
+    <div id="result">
+        <div id="total-text"></div>
+        <div id="grade-text" class="grade-box"></div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const m1 = parseFloat(document.getElementById('m1').value) || 0;
+        const m2 = parseFloat(document.getElementById('m2').value) || 0;
+        const m3 = parseFloat(document.getElementById('m3').value) || 0;
+        const m4 = parseFloat(document.getElementById('m4').value) || 0;
+
+        const total = m1 + m2 + m3 + m4;
+        const percentage = (total / 80) * 100;
+        
+        let grade = "";
+        let color = "";
+
+        if (percentage >= 90) { grade = "ممتاز"; color = "#4ade80"; }
+        else if (percentage >= 80) { grade = "جيد جداً"; color = "#60a5fa"; }
+        else if (percentage >= 65) { grade = "جيد"; color = "#facc15"; }
+        else if (percentage >= 50) { grade = "مقبول"; color = "#fb923c"; }
+        else { grade = "راسب"; color = "#f87171"; }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+        resultDiv.style.border = `2px solid ${color}`;
+        
+        document.getElementById('total-text').innerHTML = `المجموع: ${total} من 80 (${percentage}%)`;
+        document.getElementById('grade-text').innerText = grade;
+        document.getElementById('grade-text').style.color = color;
+    }
+</script>
+
+</body>
+</html>
